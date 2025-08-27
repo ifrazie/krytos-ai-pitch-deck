@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "name": "Documentation Sync",
+  "description": "Monitors all source files in the repository (HTML, CSS, JavaScript, Python) and automatically updates project documentation in README.md when changes are detected",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.html",
+      "*.css",
+      "*.js",
+      "*.py",
+      "*.md"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Source files have been modified in this fullstack project. Please review the changes and update the README.md file to reflect any new features, functionality, or structural changes. Ensure the documentation accurately describes the current state of the project, including setup instructions, usage guidelines, and any architectural changes. Focus on keeping the documentation clear, comprehensive, and up-to-date for users and developers."
+  }
+}
