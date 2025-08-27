@@ -34,15 +34,62 @@
                 <div class="problem-stats">
                     <div class="stat-card">
                         <div class="stat-icon">⚠️</div>
-                        <h3>Severe Workforce Shortage</h3>
+                        <h3>Critical Workforce Shortage</h3>
                         <p>Shortfall of <span id="shortage-counter" class="animated-counter">4.8</span> million
                             cybersecurity pros worldwide</p>
+                        
+                        <!-- Workforce Gap Visualization -->
+                        <div class="visualization workforce-gap">
+                            <div class="viz-title">Global Cybersecurity Crisis</div>
+                            <div class="gap-chart">
+                                <div class="workforce-context">
+                                    Total demand: 10.3 Million professionals worldwide
+                                </div>
+                                <div class="workforce-segments">
+                                    <div class="workforce-segment current">
+                                        <div class="segment-bar" data-value="5.5M"></div>
+                                        <div class="segment-label">Current: 5.5M (53.4%)</div>
+                                    </div>
+                                    <div class="workforce-segment shortage">
+                                        <div class="segment-bar" data-value="4.8M"></div>
+                                        <div class="segment-label">Additional Needed: 4.8M (46.6%)</div>
+                                    </div>
+                                </div>
+                                <div class="workforce-total">
+                                </div>
+                            </div>
+                        </div>
                     </div>
+                    
                     <div class="stat-card">
                         <div class="stat-icon">📊</div>
                         <h3>Unfilled Available Roles</h3>
                         <p>Only <span id="filled-counter" class="animated-counter">72</span>% of available cybersecurity
                             roles filled</p>
+                        
+                        <!-- Role Fulfillment Visualization -->
+                        <div class="visualization role-fulfillment">
+                            <div class="viz-title">Role Fulfillment Rate</div>
+                            <div class="donut-chart">
+                                <div class="donut-segment filled" data-percentage="72">
+                                    <div class="donut-center">
+                                        <span class="donut-percentage">72%</span>
+                                        <span class="donut-label">Filled</span>
+                                    </div>
+                                </div>
+                                <div class="donut-segment unfilled" data-percentage="28"></div>
+                            </div>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <div class="legend-color filled"></div>
+                                    <span>Filled Roles (72%)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color unfilled"></div>
+                                    <span>Unfilled Roles (28%)</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="slide-number">2 / 9</div>

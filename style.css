@@ -815,7 +815,219 @@ select.form-control {
 .stat-card p {
   font-size: var(--font-size-xl);
   color: rgba(255, 255, 255, 0.9);
-  margin: 0;
+  margin: 0 0 var(--space-20) 0;
+}
+
+/* Problem Slide Visualizations */
+.visualization {
+  margin-top: var(--space-20);
+  padding: var(--space-16);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-base);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.viz-title {
+  font-size: var(--font-size-base);
+  color: #4fd1c7;
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-12);
+  text-align: center;
+}
+
+/* Workforce Gap Visualization */
+.gap-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  height: 160px;
+}
+
+.workforce-context {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  margin-bottom: var(--space-8);
+  opacity: 0;
+  animation: fadeInContext 1s ease-out 0.2s forwards;
+}
+
+.workforce-segments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+  max-width: 320px;
+}
+
+.workforce-segment {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.segment-bar {
+  height: 24px;
+  border-radius: var(--radius-base);
+  position: relative;
+  overflow: hidden;
+  min-width: 40px;
+  animation: scaleIn 1s ease-out forwards;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.workforce-segment.current .segment-bar {
+  width: 170px; /* 53.4% of total visual width */
+  background: linear-gradient(90deg, #4fd1c7, #81e6d9);
+  animation-delay: 0.8s;
+}
+
+.workforce-segment.shortage .segment-bar {
+  width: 150px; /* 46.6% of total visual width */
+  background: linear-gradient(90deg, #ff5459, #ff8a8e);
+  animation-delay: 1.2s;
+}
+
+.segment-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.workforce-segment.current .segment-label {
+  color: #4fd1c7;
+  animation-delay: 1.3s;
+}
+
+.workforce-segment.shortage .segment-label {
+  color: #ff5459;
+  animation-delay: 1.7s;
+}
+
+.workforce-total {
+  font-size: var(--font-size-base);
+  color: #4fd1c7;
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  margin-top: var(--space-8);
+  opacity: 0;
+  animation: fadeInTotal 1s ease-out 2.5s forwards;
+}
+
+@keyframes fadeInContext {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInTotal {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fillCurrent {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fillShortage {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Role Fulfillment Donut Chart */
+.donut-chart {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto var(--space-16);
+  border-radius: 50%;
+  background: conic-gradient(
+    #4fd1c7 0deg 259.2deg,
+    #ff5459 259.2deg 360deg
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-chart::before {
+  content: '';
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, #1a365d 0%, #2d3748 100%);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.donut-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+}
+
+.donut-percentage {
+  display: block;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: #4fd1c7;
+}
+
+.donut-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.legend-color.filled {
+  background: #4fd1c7;
+}
+
+.legend-color.unfilled {
+  background: #ff5459;
 }
 
 /* Solution Slide */
@@ -1347,6 +1559,26 @@ select.form-control {
   
   .problem-stats {
     grid-template-columns: 1fr;
+  }
+  
+  .gap-bar {
+    width: 150px;
+    height: 50px;
+  }
+  
+  .gap-needed,
+  .gap-shortage {
+    height: 25px;
+  }
+  
+  .donut-chart {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .donut-chart::before {
+    width: 60px;
+    height: 60px;
   }
   
   .benefits-grid {
