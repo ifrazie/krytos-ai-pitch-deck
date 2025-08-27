@@ -729,10 +729,27 @@ select.form-control {
   align-items: center;
   justify-content: center;
   height: 100%;
+  position: relative;
 }
 
 .title-wrapper {
   margin-bottom: var(--space-32);
+}
+
+.logo-background {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 400px;
+  background-image: url('media/krytos-logo.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.1;
+  z-index: -1;
+  pointer-events: none;
 }
 
 .company-name {
@@ -804,7 +821,149 @@ select.form-control {
 /* Solution Slide */
 .solution-content {
   display: grid;
+  gap: var(--space-20);
+  height: 100%;
+  align-content: center;
+}
+
+/* Benefits Main Grid - Centered Layout */
+.benefits-main-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
   gap: var(--space-32);
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.video-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.solution-video {
+  width: 100%;
+  max-width: 500px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 2px solid rgba(79, 209, 199, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.solution-video:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 30px rgba(79, 209, 199, 0.4);
+  border-color: rgba(79, 209, 199, 0.6);
+}
+
+.single-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.solution-image {
+  width: 100%;
+  max-width: 500px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 2px solid rgba(79, 209, 199, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.solution-image:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(79, 209, 199, 0.6);
+}
+
+/* Benefits Sidebar */
+.benefits-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  height: fit-content;
+}
+
+.benefit-card.compact {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-base);
+  padding: var(--space-20);
+  text-align: left;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease;
+}
+
+.benefit-card.compact:hover {
+  transform: translateX(5px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.benefit-card.compact .benefit-icon {
+  font-size: 2rem;
+  margin-bottom: var(--space-12);
+  display: block;
+}
+
+.benefit-card.compact h3 {
+  font-size: var(--font-size-xl);
+  color: #4fd1c7;
+  margin-bottom: var(--space-8);
+}
+
+.benefit-card.compact p {
+  font-size: var(--font-size-base);
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Featured Benefit Cards */
+.benefit-card.featured {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+  padding: var(--space-32);
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, background 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.benefit-card.featured:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(79, 209, 199, 0.4);
+}
+
+.benefit-card.featured .benefit-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-20);
+  display: block;
+}
+
+.benefit-card.featured h3 {
+  font-size: var(--font-size-2xl);
+  color: #4fd1c7;
+  margin-bottom: var(--space-16);
+  font-weight: var(--font-weight-bold);
+}
+
+.benefit-card.featured p {
+  font-size: var(--font-size-lg);
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  line-height: 1.6;
+  text-align: center;
 }
 
 .benefits-grid {
@@ -1177,6 +1336,11 @@ select.form-control {
     font-size: var(--font-size-2xl);
   }
   
+  .logo-background {
+    width: 250px;
+    height: 250px;
+  }
+  
   .slide-title {
     font-size: var(--font-size-3xl);
   }
@@ -1191,6 +1355,28 @@ select.form-control {
   
   .solution-descriptions {
     grid-template-columns: 1fr;
+  }
+  
+  .benefits-main-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-24);
+  }
+  
+  .benefit-card.featured {
+    padding: var(--space-24);
+  }
+  
+  .benefit-card.featured .benefit-icon {
+    font-size: 2.5rem;
+  }
+  
+  .benefit-card.featured h3 {
+    font-size: var(--font-size-xl);
+  }
+  
+  .solution-video,
+  .solution-image {
+    max-width: 100%;
   }
   
   .market-analysis {
