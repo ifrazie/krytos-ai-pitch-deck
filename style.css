@@ -993,7 +993,7 @@ select.form-control {
 .year-card p {
   margin: 0;
   color: rgba(255, 255, 255, 0.8);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-lg);
 }
 
 .assumption-list {
@@ -1008,7 +1008,7 @@ select.form-control {
   padding: var(--space-16);
   color: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(5px);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-lg);
 }
 
 /* Competitive Analysis */

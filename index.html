@@ -32,12 +32,12 @@
                     <div class="stat-card">
                         <div class="stat-icon">⚠️</div>
                         <h3>Severe Workforce Shortage</h3>
-                        <p>Shortfall of 4.8 million cybersecurity pros worldwide</p>
+                        <p>Shortfall of <span id="shortage-counter" class="animated-counter">4.8</span> million cybersecurity pros worldwide</p>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon">📊</div>
                         <h3>Unfilled Available Roles</h3>
-                        <p>Only 72% of available cybersecurity roles filled</p>
+                        <p>Only <span id="filled-counter" class="animated-counter">72</span>% of available cybersecurity roles filled</p>
                     </div>
                 </div>
                 <div class="slide-number">2 / 9</div>
@@ -83,21 +83,21 @@
                     <div class="market-card tam">
                         <div class="market-header">
                             <h3>Total Addressable Market (TAM)</h3>
-                            <div class="market-value">$25.4 billion</div>
+                            <div class="market-value">$<span id="tam-counter" class="animated-counter">25.4</span> billion</div>
                         </div>
                         <p>Represents broader AI in cybersecurity applications</p>
                     </div>
                     <div class="market-card sam">
                         <div class="market-header">
                             <h3>Serviceable Available Market (SAM)</h3>
-                            <div class="market-value">$15 billion</div>
+                            <div class="market-value">$<span id="sam-counter" class="animated-counter">15</span> billion</div>
                         </div>
                         <p>Focuses on sectors ready for AI adoption</p>
                     </div>
                     <div class="market-card som">
                         <div class="market-header">
                             <h3>Serviceable Obtainable Market (SOM)</h3>
-                            <div class="market-value">$150 - $300 million</div>
+                            <div class="market-value">$<span id="som-counter" class="animated-counter">150</span> - $300 million</div>
                         </div>
                         <p>Realistic capture for a new entrant</p>
                     </div>
@@ -260,6 +260,10 @@
         </div>
     </div>
 
+    <!-- Core presentation -->
     <script src="app.js"></script>
+    
+    <!-- CSP-safe enhanced features -->
+    <script src="csp-safe-enhancements.js"></script>
 </body>
 </html>
